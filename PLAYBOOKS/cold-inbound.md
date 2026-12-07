@@ -13,3 +13,5 @@ Owner agent: `inbox` (with `docs-analyst` for any attached doc/sheet/deck).
 **Safety checks** — quality gate: right account/recipient/thread, every date/number/name checked against source, no commitment that isn't Shoaibul's to make, voice + length match, attachment present if mentioned. Anything legal/financial/contractual gets flagged instead of drafted through the normal flow.
 
 **Sign-off** — draft + one-line "why" + anything needing Shoaibul's or the founders' sign-off.
+
+**Attachments and signature (2026-12-01)** — files go on as real attachments via `bin/gmail_draft.py attach` after the draft is made; signature per `PLAYBOOKS/signature.md` (grey, no underlined links).

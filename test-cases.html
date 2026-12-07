@@ -13,7 +13,33 @@
     padding: 24px 16px 60px;
   }
   h1 { text-align: center; margin: 0 0 4px; font-size: 1.6em; font-weight: 800; }
-  p.sub { text-align: center; color: #767b9c; margin: 0 0 24px; font-size: 0.92em; }
+  p.sub { text-align: center; color: #767b9c; margin: 0 0 12px; font-size: 0.92em; }
+  p.explainer {
+    max-width: 680px;
+    margin: 0 auto 24px;
+    text-align: center;
+    color: #41465f;
+    font-size: 0.9em;
+    line-height: 1.5;
+  }
+  .legend {
+    max-width: fit-content;
+    margin: 0 auto 18px;
+    font-size: 0.78em;
+    font-weight: 600;
+    color: #4a4f6b;
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px 20px;
+    background: #ffffff;
+    border: 1px solid #e9e9f2;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(30,40,80,0.06);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 
   .cases {
     display: flex;
@@ -95,6 +121,17 @@
 
 <h1>Shoaibul-OS — Test Cases</h1>
 <p class="sub">Every documented flow through the brain — pick one, the path lights up one arrow at a time</p>
+<p class="explainer">Each button below is a real scenario this system handles end to end. Click one and watch the request move step by step from Shoaibul, through the brain and the specialist that handles it, to where it actually lands &mdash; a draft waiting for his OK, an automatic accept, or blocked outright until he approves it.</p>
+
+<div class="legend">
+  <span><span class="dot" style="background:#eaf2ff;border:1px solid #6f9ceb;"></span> Account / input</span>
+  <span><span class="dot" style="background:#f3f0ff;border:1px solid #9b87d9;"></span> Agent (specialist)</span>
+  <span><span class="dot" style="background:#eef0fb;border:1px solid #8a8fc9;"></span> Direct (no agent needed)</span>
+  <span><span class="dot" style="background:#fff4e5;border:1px solid #e0a339;"></span> Gatekeeper (safety check)</span>
+  <span><span class="dot" style="background:#e9f7ef;border:1px solid #59b37c;"></span> Outcome (safe to proceed)</span>
+  <span><span class="dot" style="background:#fdecec;border:1px solid #e08080;"></span> Blocked (needs approval)</span>
+  <span><span class="dot" style="background:#f4f5f8;border:1px dashed #8b93c4;"></span> Local log</span>
+</div>
 
 <div class="cases">
   <button class="case-btn" data-case="0">Meeting invite arrives</button>

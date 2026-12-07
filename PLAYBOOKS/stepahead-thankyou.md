@@ -6,9 +6,9 @@ Owner agent: `stepahead-pitch`.
 
 **Brain picks the job** — *StepAhead pitch / follow-up* email.
 
-**Reads what it knows** — pulls the contact's actual address off the matching Calendar/Gmail invite rather than reusing a cached one; `ai-enablement-every-age.pdf` (OneDrive Desktop) is "the deck," attached by default for any StepAhead client.
+**Reads what it knows** — pulls the contact's actual address off the matching Calendar/Gmail invite rather than reusing a cached one; `ai-enablement-every-age.pdf` (OneDrive Desktop) is "the deck," attached when the email needs it (not for invites/scheduling). Attach as a real file with `bin/gmail_draft.py attach` after the draft exists, never base64 in the Gmail tool, never a Drive link. The StepAhead account isn't authorised for the script yet (Shoaibul will set it up when needed); until then make the draft without the file and tell him.
 
-**Helpers do the work** — drafts in Shoaibul's personal Gmail (never the engineering account, even if Chrome happens to be signed into the wrong one), succinct/precise/warm/contextual, length-matched to what was received, signed "Shoaibul," signature auto-appended once.
+**Helpers do the work** — drafts in Shoaibul's StepAhead Gmail, shoaibul@stepaheadco.com (changed 2026-12-01; never work or personal, even if Chrome is signed into the wrong one), succinct/precise/warm/contextual, length-matched to what was received, signed "Shoaibul," signature once, grey with no underlined links (`PLAYBOOKS/signature.md`).
 
 **Safety checks** — draft only, never auto-send; verify recipient/account/subject/body didn't get scrambled by browser automation before calling it done; no invented pricing or commitments.
 

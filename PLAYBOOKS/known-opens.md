@@ -1,4 +1,4 @@
-# Playbook · Known file/link opens ("open the deck", "open Azlan's project")
+# Playbook · Known file/link opens ("open the deck", "open a student's project")
 
 Owner: main session (direct open, no helper agent dispatch).
 
@@ -6,7 +6,7 @@ Owner: main session (direct open, no helper agent dispatch).
 
 **Brain picks the job** — direct open, no research.
 
-**Reads what it knows** — fixed phrase→target map: "AI enablement deck" → `C:\Users\OWNER\OneDrive\Desktop\ai-enablement-every-age.pdf`; "Azlan's project" → the GitHub Pages URL. Each trigger is independent — they don't share a window.
+**Reads what it knows** — fixed phrase→target map: "AI enablement deck" → `C:\Users\OWNER\OneDrive\Desktop\ai-enablement-every-age.pdf`; "a student's project" → the student's project page. Each trigger is independent — they don't share a window.
 
 **Helpers do the work** — opens it immediately via Chrome (`Start-Process chrome.exe <target>`), skipping Read/search/explanation entirely.
 

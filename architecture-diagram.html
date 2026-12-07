@@ -58,6 +58,14 @@
     font-size: 0.98em;
   }
   p.sub .arrow { color: #9b87d9; font-weight: 700; }
+  p.explainer {
+    max-width: 700px;
+    margin: 0 auto 36px;
+    text-align: center;
+    color: #41465f;
+    font-size: 0.96em;
+    line-height: 1.55;
+  }
   .diagram-wrap {
     max-width: 980px;
     margin: 0 auto;
@@ -98,6 +106,31 @@
   }
   .legend span { display: inline-flex; align-items: center; gap: 8px; }
   .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 3px rgba(0,0,0,0.03); }
+  .glossary-title {
+    text-align: center;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8b93c4;
+    margin: 36px 0 14px;
+  }
+  .glossary {
+    max-width: 980px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 12px;
+  }
+  .glossary-item {
+    background: #fff;
+    border: 1px solid #e9e9f2;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 12px rgba(30,40,80,0.05);
+  }
+  .glossary-item b { color: #2e2458; font-size: 0.92em; }
+  .glossary-item p { margin: 4px 0 0; color: #6b7190; font-size: 0.86em; line-height: 1.45; }
   footer {
     text-align: center;
     margin-top: 28px;
@@ -113,6 +146,7 @@
 <div class="kicker">Architecture</div>
 <h1>Shoaibul-OS</h1>
 <p class="sub">Account <span class="arrow">&rarr;</span> Brain <span class="arrow">&rarr;</span> Agent <span class="arrow">&rarr;</span> Gatekeeper <span class="arrow">&rarr;</span> You</p>
+<p class="explainer">In plain terms: you type a request, one orchestrating "Brain" reads it and hands it to the single specialist built for that job. That specialist can only use the small set of tools its own job needs. Anything that would actually leave the system &mdash; a real email send, accepting a meeting, touching a shared drive &mdash; passes through one shared checkpoint, the Gatekeeper, which blocks it by default unless you've explicitly said go ahead. The CoS Tracker's writes to its one dedicated tracker sheet are the single named exemption to that gate &mdash; every other spreadsheet still goes through it. Every specialist also leaves a short, dated note of what it did, so nothing happens invisibly.</p>
 
 <div class="diagram-wrap">
 <pre class="mermaid">
@@ -130,6 +164,8 @@ graph TB
   PITCH["StepAhead Pitch<br/>(drafts pitch &amp;<br/>follow-up email, deck attached)"]
   ENG["Engineering<br/>(repo status, edits,<br/>commit, push, merge)"]
   BRIEF["Briefing<br/>(daily calendar +<br/>inbox summary)"]
+  COSTRACK["CoS Tracker<br/>(logs session status, test case,<br/>outcome, feedback to tracker sheet)"]
+  ARCH["Enablement Architect<br/>(drafts bespoke CoS<br/>architecture doc per contact)"]
 
   BRAIN --> INBOX
   BRAIN --> CAL
@@ -137,8 +173,12 @@ graph TB
   BRAIN --> PITCH
   BRAIN --> ENG
   BRAIN --> BRIEF
+  BRAIN --> COSTRACK
+  BRAIN --> ARCH
 
   DOCS -.-> INBOX
+  DOCS -.-> PITCH
+  DOCS -.-> CAL
   ENG -.-> INBOX
 
   INBOX --> GATE
@@ -159,6 +199,8 @@ graph TB
   PITCH -.log.-> DATA
   ENG -.log.-> DATA
   BRIEF -.log.-> DATA
+  COSTRACK -.log.-> DATA
+  ARCH -.log.-> DATA
 
   classDef acct fill:#eaf2ff,stroke:#6f9ceb,color:#17315c,stroke-width:1.5px;
   classDef agent fill:#f3f0ff,stroke:#9b87d9,color:#2e2458,stroke-width:1.5px;
@@ -167,10 +209,72 @@ graph TB
   classDef log fill:#f4f5f8,stroke:#8b93c4,color:#3a3f5c,stroke-width:1.5px,stroke-dasharray: 3 2;
 
   class A1 acct;
-  class INBOX,CAL,DOCS,PITCH,ENG,BRIEF,MEM agent;
+  class INBOX,CAL,DOCS,PITCH,ENG,BRIEF,COSTRACK,ARCH,MEM agent;
   class GATE gate;
   class YOU,SENT sink;
   class DATA log;
+</pre>
+</div>
+
+<div class="glossary-title">Test case / CoS session flow (Gatekeeper-exempt)</div>
+<p class="explainer" style="margin-bottom:24px;">Separate from the mail/calendar flow above: when an enablement contact (Mantra4Change, ShikshaLokam, Indic EMS, etc.) has a session, the outcome goes straight to the CoS Tracker and Enablement Architect &mdash; neither touches Gmail/Calendar/Drive, so neither passes through the Gatekeeper. The CoS Tracker's one dedicated spreadsheet is explicitly exempted from the gate; the Enablement Architect only ever writes a local file.</p>
+<p class="explainer" style="margin-top:-8px;">Mailing an actual document works the same way as a summary: whichever agent is drafting the mail (Inbox, StepAhead Pitch, or Calendar for logistics) gets the real file from Docs Analyst first &mdash; attached as a real file up to Gmail's 25MB cap, never a Drive link &mdash; before the draft goes to the Gatekeeper like any other send.</p>
+
+<div class="diagram-wrap">
+<pre class="mermaid">
+graph LR
+  SESSION["Enablement session<br/>happens + outcome known"]
+  SESSION --> BRAIN2(["Brain"])
+  BRAIN2 --> COSTRACK2["CoS Tracker"]
+  BRAIN2 --> ARCH2["Enablement Architect"]
+
+  COSTRACK2 --> SHEET[("Tracker sheet<br/>status / test case /<br/>outcome / feedback")]
+  ARCH2 --> CLIENTDOC[("CLIENTS/&lt;Org&gt;/&lt;person&gt;<br/>-architecture.md")]
+
+  SHEET -.sync.-> SALESOS[("stepahead-sales-os<br/>cos-setup README")]
+  SHEET -.bump.-> PROG[("Progress bar:<br/>cos_sessions_logged")]
+  CLIENTDOC -.file count.-> PROG2[("Progress bar:<br/>architectures built (lifetime)")]
+  SHEET -.read for summaries.-> DOCSANALYST["Docs Analyst"]
+
+  classDef agent fill:#f3f0ff,stroke:#9b87d9,color:#2e2458,stroke-width:1.5px;
+  classDef sheetcls fill:#fff4e5,stroke:#e0a339,color:#5c3b00,stroke-width:1.5px;
+  classDef prog fill:#e9f7ef,stroke:#59b37c,color:#1a4d33,stroke-width:1.5px;
+
+  class BRAIN2,COSTRACK2,ARCH2,DOCSANALYST agent;
+  class SHEET,CLIENTDOC sheetcls;
+  class SALESOS,PROG,PROG2 prog;
+</pre>
+</div>
+<p class="explainer" style="margin-top:18px;">Docs Analyst is now also connected to the tracker sheet &mdash; it can read it (e.g. to summarize engagement progress into a report elsewhere) alongside its own Drive/Docs/Slides tools. CoS Tracker stays the only agent that writes status/test-case/outcome changes to it.</p>
+
+<div class="glossary-title">Outbound funnel flow (added 2026-12-06)</div>
+<p class="explainer" style="margin-bottom:24px;">A third, separate pipeline &mdash; it initiates contact rather than replying to it. Market Researcher enriches a lead/account and writes it to the Outbound CRM; once a lead reaches Stage&nbsp;=&nbsp;Researched, Outbound SDR drafts the next sequence step, staged the same draft-only way as every other agent (plus a Bash guard restricting it to <code>bin/gmail_draft.py</code>, since it also holds Bash). RevOps BI only ever reads the CRM (and the CoS Tracker sheet) to refresh the local extracts behind the Power BI semantic model &mdash; it holds no write tool to any live sheet.</p>
+
+<div class="diagram-wrap">
+<pre class="mermaid">
+graph LR
+  TRIGGER["Lead/company named,<br/>or CRM row Stage=New"]
+  TRIGGER --> BRAIN3(["Brain"])
+  BRAIN3 --> MKTR["Market Researcher<br/>(enriches company/contact,<br/>ICP fit)"]
+  MKTR --> CRM1[("Outbound CRM<br/>Leads / Accounts")]
+  CRM1 -.Stage=Researched.-> SDR["Outbound SDR<br/>(drafts sequence step,<br/>stages via gmail_draft.py)"]
+  SDR --> CRM2[("Outbound CRM<br/>Sequences / Activity")]
+  SDR --> GATE2{{"Gatekeeper<br/>draft-only + Bash send-guard"}}
+  GATE2 -->|draft| YOU2["You review &amp; send it"]
+
+  CRM1 -.read-only.-> BI1["RevOps BI<br/>(funnel audit)"]
+  CRM2 -.read-only.-> BI1
+  BI1 --> BIFOLDER[("BI/ extracts +<br/>Power BI semantic model")]
+
+  classDef agent fill:#f3f0ff,stroke:#9b87d9,color:#2e2458,stroke-width:1.5px;
+  classDef sheetcls fill:#fff4e5,stroke:#e0a339,color:#5c3b00,stroke-width:1.5px;
+  classDef gate fill:#fff4e5,stroke:#e0a339,color:#5c3b00,stroke-width:1.5px;
+  classDef sink fill:#e9f7ef,stroke:#59b37c,color:#1a4d33,stroke-width:1.5px;
+
+  class BRAIN3,MKTR,SDR,BI1 agent;
+  class CRM1,CRM2,BIFOLDER sheetcls;
+  class GATE2 gate;
+  class YOU2 sink;
 </pre>
 </div>
 
@@ -182,7 +286,26 @@ graph TB
   <span><span class="dot" style="background:#f4f5f8;border:1px dashed #8b93c4;"></span> Local log</span>
 </div>
 
-<footer>Shoaibul-OS &middot; personal AI chief of staff &middot; last updated 2026-11-09</footer>
+<div class="glossary-title">What each term means</div>
+<div class="glossary">
+  <div class="glossary-item"><b>Brain</b><p>The Claude Code session itself — reads the request and routes it to the right specialist. Doesn't do the task itself.</p></div>
+  <div class="glossary-item"><b>Agent</b><p>A narrow specialist (Inbox, Calendar, etc.) holding only the tools its one job needs — it can't do more than that, even if asked.</p></div>
+  <div class="glossary-item"><b>Gatekeeper</b><p>One shared script every agent's real send/delete passes through. Blocks it by default unless explicitly approved first.</p></div>
+  <div class="glossary-item"><b>Draft</b><p>The normal outcome for anything mail-related: lands in Gmail for Shoaibul to read and send himself, never sent automatically.</p></div>
+  <div class="glossary-item"><b>Local log</b><p>Each agent's own dated note of what it did, saved to <code>DATA/&lt;agent&gt;/</code> &mdash; a trail without digging through Gmail/Drive history.</p></div>
+  <div class="glossary-item"><b>Memory</b><p>Durable notes on preferences and ongoing projects that any agent can read before acting, so nothing has to be re-explained.</p></div>
+  <div class="glossary-item"><b>CoS Tracker</b><p>Logs every enablement contact's session (status, test case, outcome, feedback) to one dedicated tracker sheet &mdash; the sheet's writes skip the Gatekeeper since that logging is already-approved standing behavior.</p></div>
+  <div class="glossary-item"><b>Enablement Architect</b><p>Writes a bespoke CoS architecture doc for one client contact, based on what they themselves asked for &mdash; never a template copy of another contact's setup. Design-only, never implements.</p></div>
+  <div class="glossary-item"><b>Progress bar</b><p>Shoaibul's own personal tracker (terminal + status line): today's tasks/meetings, real Gmail send/reply counts, and the lifetime count of architecture docs actually built.</p></div>
+  <div class="glossary-item"><b>Docs Analyst (create)</b><p>Can author a brand-new Doc/Sheet/Slides file, not just edit an existing one. No connector here can generate a standalone PDF &mdash; that still goes through the main session's own PDF skill.</p></div>
+  <div class="glossary-item"><b>Market Researcher</b><p>Researches companies/contacts for outbound (industry, size, ICP fit) and writes enrichment to the Outbound CRM. Holds no Gmail/Drive/Calendar tool &mdash; never contacts anyone itself.</p></div>
+  <div class="glossary-item"><b>Outbound SDR</b><p>Drafts the next outbound sequence step for an enriched lead, in the Work account by default. Draft-only like every agent, plus a Bash guard restricting it to the one sanctioned attach script.</p></div>
+  <div class="glossary-item"><b>RevOps BI</b><p>Read-only funnel reporting over the Outbound CRM and CoS Tracker &mdash; stage counts, reply rate, stalled leads. Refreshes the local extracts behind the Power BI semantic model; never writes to a live sheet.</p></div>
+  <div class="glossary-item"><b>Outbound CRM</b><p>Separate Apps Script + Google Sheet project (<code>Leads</code>/<code>Accounts</code>/<code>Sequences</code>/<code>Activity</code>), same shape as the Meetings CRM. Reply/bounce detection is a read-only Gmail scan &mdash; it never sends anything itself.</p></div>
+  <div class="glossary-item"><b>BI / Power BI semantic model</b><p><code>BI/</code> in shoaibul-os: CSV extracts plus a TMDL semantic model (tables, relationships, measures) for Power BI Desktop, refreshed by RevOps BI.</p></div>
+</div>
+
+<footer>Shoaibul-OS &middot; personal AI chief of staff &middot; last updated 2026-12-06</footer>
 
 <script>
   mermaid.initialize({
